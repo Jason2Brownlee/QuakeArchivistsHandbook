@@ -225,11 +225,184 @@ You may need to browse the site and follow its internal links to discover the re
 
 If you find a directory listing, inspect its files and subdirectories. A page containing only a list of ZIP files might be exactly what you need.
 
-## Investigate Unindexed File Collections
+## Discover File Archives Using Known Filenames
 
-When you discover an FTP server, file mirror or download directory, investigate it directly rather than relying on search results. A collection may contain files that search engines have never indexed.
+One of the more productive techniques I've discovered for locating previously unknown Quake file collections is to search for files that I already have.
 
-These collections often require direct inspection rather than relying on search engine results.
+Many historical FTP archives, university mirrors and personal file collections are still accessible on the modern web. Some provide little more than automatically generated HTML directory listings containing filenames, file sizes and timestamps.
+
+General-purpose search engines do not necessarily index all of these directories or their downloadable files. Even dedicated FTP search engines have incomplete coverage.
+
+However, if we can find one directory listing containing a known Quake file, we may have discovered an entire collection of Quake material that we have not investigated before.
+
+### Search for directory listings
+
+Many web servers generate directory listings with a page title beginning with `Index of`, followed by the directory path.
+
+We can use this when searching Google.
+
+For example, try:
+
+```
+"index of" "quake106.zip"
+```
+
+The `quake106.zip` file is a widely distributed release of Quake 1 shareware. It was copied to many different FTP servers, software collections and download sites.
+
+We are not necessarily interested in recovering another copy of this file.
+
+Instead, we are interested in discovering the collections in which it appears.
+
+Other useful filenames might include official Quake updates, dedicated server releases and popular modifications that were widely distributed at the time.
+
+For example:
+
+```
+"index of" "q2-3.20-x86-full.exe"
+"index of" "q2-3.20-x86-full-ctf.exe"
+```
+
+A useful filename is one that is distinctive, recognisable and likely to have been copied to many different servers.
+
+### Try alternative search operators
+
+Different web servers generate directory listings in different formats. Some use `Index of` in the page title, while others use different headings or terminology.
+
+Try variations of the search.
+
+For example:
+
+```
+intitle:"index of" "quake106.zip"
+"parent directory" "quake106.zip"
+inurl:ftp "quake106.zip"
+inurl:mirror "quake106.zip"
+```
+
+These searches target different characteristics of publicly accessible file collections:
+
+- `intitle:"index of"` targets pages with the phrase `Index of` in their title.
+- `"parent directory"` targets listings that contain a link to the parent directory.
+- `inurl:ftp` targets URLs containing `ftp`, which may identify historical FTP servers and their web interfaces.
+- `inurl:mirror` targets URLs containing `mirror`, which may identify copies of other file archives.
+
+You can also combine these search terms.
+
+For example:
+
+```
+intitle:"index of" inurl:ftp "quake106.zip"
+intitle:"index of" "parent directory" "quake106.zip"
+```
+
+Do not make the searches too restrictive. A server might contain thousands of useful Quake files without using any of these terms in its directory listings.
+
+Try several combinations and repeat promising searches using other search engines.
+
+### Exclude archives you already know about
+
+After performing several searches, you will probably start seeing the same file archives and mirrors repeatedly.
+
+You can exclude these websites using the `-site:` operator.
+
+For example:
+
+```
+"index of" "quake106.zip" -site:gamers.org
+```
+
+Or exclude several familiar archives:
+
+```
+"index of" "quake106.zip" -site:gamers.org -site:quaddicted.com
+```
+
+This can help uncover smaller, less prominent collections that might otherwise be buried among search results from the better-known Quake archives.
+
+As you discover and investigate new collections, add them to the exclusions and repeat the search.
+
+### Search for known directory names
+
+You can also search for distinctive directory names associated with historical Quake file archives.
+
+For example:
+
+```
+intitle:"index of" "idgames2"
+intitle:"index of" "idstuff"
+intitle:"index of" "planetquake"
+intitle:"index of" "telefragged"
+```
+
+Or search for these names within URLs:
+
+```
+inurl:idgames2 "index of"
+inurl:planetquake "index of"
+inurl:ftp.cdrom.com "index of"
+```
+
+Historical mirrors sometimes preserve the original directory names or even the hostname of the server they mirrored as part of their own directory structure.
+
+Recognising these patterns can help identify copies of historical archives without knowing the filenames they contain.
+
+### Use different files to discover different collections
+
+The choice of filename can have a significant effect on the collections you discover.
+
+An official Quake release might lead to a large university FTP mirror or a general collection of historical PC games.
+
+A popular multiplayer modification might lead to a clan website, a collection of files maintained for a multiplayer server or a regional Quake community.
+
+A popular map pack might lead to an independently maintained collection of maps.
+
+Try a selection of filenames from different categories:
+
+- Official game releases and updates.
+- Popular multiplayer modifications.
+- Dedicated server releases.
+- Popular maps and map packs.
+- Bots and utilities.
+- Files associated with particular Quake communities.
+
+These files were not necessarily distributed through the same channels.
+
+Searching for a selection of well-known files across Quake 1, Quake 2 and Quake 3 may reveal collections that would never appear in searches for the particular modification you are researching.
+
+### Investigate the entire collection
+
+When you discover a previously unknown file collection, do not simply download the matching file and move on.
+
+Inspect the directory containing the file, navigate to its parent directory and investigate neighbouring directories.
+
+You might discover:
+
+- Earlier releases of popular modifications.
+- Rare patches and server-side updates.
+- Files used by clans, leagues and tournaments.
+- Maps developed for particular multiplayer communities.
+- Copies of historical FTP archives.
+- Files from websites that have long since disappeared.
+
+Also look for readme files, archive indexes and references to other mirrors.
+
+Do not assume that a collection contains nothing new simply because some of its files are familiar. A mirror might have been created at a particular point in time, or its maintainer might have added files from other sources.
+
+I've found this technique particularly useful for discovering smaller collections of files associated with multiplayer Quake communities. These collections can contain material that was never distributed through the major Quake file archives.
+
+### Keep a record of discovered file collections
+
+Even if a newly discovered collection does not contain the file you are currently looking for, record its URL.
+
+It may be useful when researching another modification.
+
+I use this technique to discover additional file collections that I can crawl and index as part of my Quake Archive Search project, which I describe in the interlude following [Chapter 16: Build Tools to Automate Research](buid_custom_tools.md).
+
+You do not need to build your own search engine. A simple text file containing the URLs of discovered file archives is a useful research resource in its own right.
+
+Over time, you can accumulate a collection of places to search whenever you begin a new archival project.
+
+**Sometimes the best way to find files you don't have is to search for files you already have.**
 
 ## Build a Systematic Search Process
 
@@ -268,9 +441,11 @@ Modern search engines provide another way to discover historical Quake websites,
 
 Search across multiple engines using project names, developer aliases, filenames, readme content and historical URLs. Follow promising results and investigate their associated websites.
 
+Search for directory listings containing widely distributed Quake files to discover previously unknown file collections and FTP mirrors. Record these locations for use in future archival projects.
+
 Remember that many historical collections are not indexed. Search engines are useful discovery tools, but direct investigation of websites, FTP servers and file archives remains essential.
 
-**Outcome:** You can systematically search the modern web using information accumulated during earlier research.
+**Outcome:** You can systematically search the modern web using information accumulated during earlier research and discover additional file collections worth investigating.
 
 In [Chapter 13: Search FTP Archives and File Indexes](search_ftp_archives.md), we will investigate FTP archives and old download directories that modern search engines may not index.
 

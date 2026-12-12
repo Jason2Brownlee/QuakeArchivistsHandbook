@@ -46,12 +46,13 @@ Gamers.org hosts mirrors of several historical gaming FTP archives, such as:
 
 The Gamers.org `idgames2/` directory for Quake and related games was and is currently mirrored in many places, such as:
 
-- `ftp://ftp.fu-berlin.de/pc/games/idgames2/`
-- `https://ftp.fu-berlin.de/pc/games/idgames2/`
-- `https://www.quaddicted.com/files/idgames2/`
-- `https://ftpmirror1.infania.net/pub/idgames2/`
-- `https://mirror.braindrainlan.nu/pub/idgames2/`
+- `http://ftp.fu-berlin.de/pc/games/idgames2/`
 - `https://files.xvertigox.com/idgames2/`
+- `https://ftp.fu-berlin.de/pc/games/idgames2/`
+- `https://ftp.idtech.space/idgames2/`
+- `https://ftpmirror.infania.net/pub/idgames2/`
+- `https://mirror.braindrainlan.nu/pub/idgames2/`
+- `https://www.quaddicted.com/files/idgames2/`
 
 Some of these mirrors are more or less reliable than others, and some may disappear by the time you read this.
 
@@ -127,6 +128,8 @@ Search original release filenames, known variations, patches and distinctive fil
 For example, if earlier research identified `actionq2.zip`, search for that exact filename. Then try related forms such as `actionq2`, `actionq2_1.5.zip`, or distinctive filenames found inside the archive.
 
 Filename searches may uncover mirrors that do not mention the project's name or reveal previously unknown versions. For example, finding `actionq2_1.6.zip` when only versions 1.4 and 1.5 are documented provides a lead worth investigating. Verify the file's contents before adding the release to your historical record.
+
+As described in [Chapter 12: Search the Modern Web and Search Engines](search_engines.md), you can also use general-purpose search engines to discover previously unknown FTP mirrors and file collections by searching for HTML directory listings containing widely distributed Quake files. This can reveal collections that are not covered by dedicated FTP search engines.
 
 ### Accessing FTP Servers
 
